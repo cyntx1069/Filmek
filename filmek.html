@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Személyes filmgyűjtemény - minden valaha megnézett film egy helyen.">
+    <meta property="og:title" content="Megnézett Filmek Tárháza">
+    <meta property="og:description" content="Személyes filmgyűjtemény - minden valaha megnézett film egy helyen.">
+    <meta property="og:type" content="website">
+    <title>Megnézett Filmek Tárháza</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="search-bar-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="movieSearch" class="movie-search" placeholder="Keresés...">
+        </div>
+        <h1 id="siteTitle">Megnézett Filmek</h1>
+        <a href="index.html" class="header-button btn-rolam">Rólam</a>
+    </div>
+</header>
+
+<main>
+    <div class="movie-grid">
+        <!-- A kártyákat a scripts/movies.js alapján a filmek.js építi fel -->
+        <p id="noResults" class="no-results-msg" style="display:none">🎬 Nincs találat a keresési feltételekre.</p>
+    </div>
+</main>
+
+<button id="backToTop" class="back-to-top" aria-label="Vissza a tetejére">↑</button>
+<script src="scripts/movies.js"></script>
+<script src="scripts/filmek.js"></script>
+</body>
+</html>

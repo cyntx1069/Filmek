@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Film megtekintése - személyes filmgyűjtemény.">
+    <meta property="og:title" content="Film Megtekintése">
+    <meta property="og:type" content="website">
+    <title>Film Megtekintése</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>Film Megtekintése</h1>
+    <a href="filmek.html" class="header-button">Vissza</a>
+</header>
+
+<main class="watch-container">
+    <div class="player-wrapper">
+
+        <div class="movie-title-display">
+            <h2 id="movieTitle">Film címe</h2>
+            <p id="movieYear">Év</p>
+        </div>
+
+        <div class="video-container">
+            <video
+                id="videoPlayer"
+                class="video-js vjs-big-play-centered"
+                controls
+                preload="auto"
+                data-setup='{}'>
+                <source id="videoSource" src="" type="">
+                A böngésződ nem támogatja a videó lejátszást.
+            </video>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>Készült: 2026-Jan-15 💜 ClaudeAI-tól Szeretettel 💜</p>
+</footer>
+
+<script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+<script src="scripts/watchmovie.js"></script>
+
+</body>
+</html>
