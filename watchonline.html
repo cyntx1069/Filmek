@@ -1,45 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e16">
     <meta name="description" content="Film megtekintése - személyes filmgyűjtemény.">
     <meta property="og:title" content="Film Megtekintése">
     <meta property="og:type" content="website">
     <title>Film Megtekintése</title>
     <link rel="stylesheet" href="style/style.css">
-    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet">
+    <script defer src="scripts/player.js"></script>
 </head>
-
-<body class="watch-online">
-
-<header>
-    <h1>Film Megtekintése</h1>
-    <a href="filmek.html" class="header-button">Vissza</a>
-</header>
-
-<main class="watch-container">
-    <div class="player-wrapper">
-        <div class="video-container">
-            <video
-                id="videoPlayer"
-                class="video-js vjs-big-play-centered"
-                controls
-                preload="auto"
-                data-setup='{}'>
-                <source id="videoSource" src="" type="">
-                A böngésződ nem támogatja a videó lejátszást.
-            </video>
+<body class="watch-page" data-player="online">
+    <header class="site-header">
+        <div class="shell header-inner">
+            <h1 class="brand"><span class="film-mark" aria-hidden="true"></span>Film Megtekintése</h1>
+            <a class="button header-button" href="filmek.html">Vissza</a>
         </div>
+    </header>
 
-    </div>
-</main>
+    <main class="shell watch-main">
+        <div class="movie-heading" hidden>
+            <h2 id="movieTitle"></h2>
+            <p id="movieYear"></p>
+        </div>
+        <p id="playerMessage" class="player-message" role="status" hidden></p>
+        <div id="screen" class="screen" hidden></div>
+        <noscript><p class="player-message">A lejátszáshoz engedélyezd a JavaScriptet.</p></noscript>
+    </main>
 
-<footer>
-    <p>Készült: 2026-Jan-15 💜 ClaudeAI-tól Szeretettel 💜</p>
-</footer>
-
-<script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
-<script src="scripts/watchonline.js"></script>
-
+    <footer>Készült: 2026-Jan-15 💜 ClaudeAI-tól Szeretettel 💜</footer>
 </body>
 </html>
