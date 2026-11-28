@@ -1,43 +1,44 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#100e16">
     <meta name="description" content="Személyes filmgyűjtemény - minden valaha megnézett film egy helyen.">
     <meta property="og:title" content="Rólam - Megnézett Filmek">
     <meta property="og:description" content="Személyes filmgyűjtemény - minden valaha megnézett film egy helyen.">
     <meta property="og:type" content="website">
     <title>Rólam - Megnézett Filmek</title>
     <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/mobile.css">
 </head>
-<body class="about-page">
-    <header class="site-header">
-        <div class="shell header-inner">
-            <h1 class="brand"><span class="film-mark" aria-hidden="true"></span>Megnézett Filmek Tárháza</h1>
-        </div>
-    </header>
+<body>
 
-    <main class="about-main shell">
-        <article class="about-card">
-            <div class="about-copy">
-                <h2>Rólam</h2>
-                <p>Üdvözöllek! Ezen az oldalon megtalálod az összes filmet, amit életem során megnéztem. Ezt a listát azért hoztam létre, hogy ne vesszenek el azok a filmek, amelyek megérintettek, és sokat jelentenek nekem.</p>
-                <p>Minden film egy darabka én vagyok — emlékek, hangulatok, korszakok. Ez a gyűjtemény azért készült, hogy bármikor visszatérhessek hozzájuk.</p>
-                <nav aria-label="Filmgyűjtemény">
-                    <a class="button button-primary" href="filmek.html">Filmek megtekintése</a>
-                </nav>
-            </div>
-            <div class="poster-strip" aria-hidden="true">
-                <div class="strip-frames">
-                    <img src="images/alitaaharcangyala.jpg" width="200" height="300" alt="">
-                    <img src="images/szarnyasfejvadasz.jpg" width="200" height="300" alt="">
-                    <img src="images/alicecsodaorszagban.jpg" width="200" height="300" alt="">
-                </div>
-            </div>
-        </article>
-    </main>
+<header>
+    <div class="header-inner">
+        <h1 id="siteTitle">Megnézett Filmek Tárháza</h1>
+    </div>
+</header>
 
-    <footer>Készült: 2026 Január 15 💜 ClaudeAI-al Szeretettel 💜</footer>
+<main class="about">
+    <h2>Rólam</h2>
+    <p>
+        Üdvözöllek! Ezen az oldalon megtalálod az összes filmet, amit életem során
+        megnéztem. Ezt a listát azért hoztam létre, hogy ne vesszenek el azok a filmek,
+        amelyek megérintettek, és sokat jelentenek nekem.
+    </p>
+    <p>
+        Minden film egy darabka én vagyok — emlékek, hangulatok, korszakok.
+        Ez a gyűjtemény azért készült, hogy bármikor visszatérhessek hozzájuk.
+    </p>
+
+    <nav class="about-nav">
+        <a href="filmek.html">🎬 Filmek megtekintése</a>
+    </nav>
+</main>
+
+<footer>
+    <p>Készült: 2026 Január 15 💜 ClaudeAI-al Szeretettel 💜</p>
+</footer>
+
 </body>
 </html>
