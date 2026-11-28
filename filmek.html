@@ -1,36 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hu">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e16">
     <meta name="description" content="Személyes filmgyűjtemény - minden valaha megnézett film egy helyen.">
     <meta property="og:title" content="Megnézett Filmek Tárháza">
     <meta property="og:description" content="Személyes filmgyűjtemény - minden valaha megnézett film egy helyen.">
     <meta property="og:type" content="website">
     <title>Megnézett Filmek Tárháza</title>
     <link rel="stylesheet" href="style/style.css">
+    <script defer src="scripts/movies.js"></script>
+    <script defer src="scripts/filmek.js"></script>
 </head>
 <body>
-
-<header>
-    <div class="header-inner">
-        <div class="search-bar-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="movieSearch" class="movie-search" placeholder="Keresés...">
+    <header class="site-header">
+        <div class="shell header-inner archive-header">
+            <div class="archive-heading">
+                <h1 class="brand"><span class="film-mark" aria-hidden="true"></span>Megnézett Filmek</h1>
+                <p class="counter" id="filmCount" role="status"></p>
+            </div>
+            <label class="search-field">
+                <span class="sr-only">Keresés cím vagy kategória szerint</span>
+                <span class="search-icon" aria-hidden="true"></span>
+                <input type="search" id="movieSearch" placeholder="Keresés cím vagy kategória szerint…" autocomplete="off" aria-controls="collection">
+            </label>
+            <a class="button header-button" href="index.html">Rólam</a>
         </div>
-        <h1 id="siteTitle">Megnézett Filmek</h1>
-        <a href="index.html" class="header-button btn-rolam">Rólam</a>
-    </div>
-</header>
+    </header>
 
-<main>
-    <div class="movie-grid">
-        <!-- A kártyákat a scripts/movies.js alapján a filmek.js építi fel -->
-        <p id="noResults" class="no-results-msg" style="display:none">🎬 Nincs találat a keresési feltételekre.</p>
-    </div>
-</main>
-
-<button id="backToTop" class="back-to-top" aria-label="Vissza a tetejére">↑</button>
-<script src="scripts/movies.js"></script>
-<script src="scripts/filmek.js"></script>
+    <main class="shell archive-main">
+        <div id="collection"></div>
+        <p id="noResults" class="empty-message" hidden>Nincs találat a keresési feltételekre.</p>
+        <noscript><p class="empty-message">A gyűjtemény megjelenítéséhez engedélyezd a JavaScriptet.</p></noscript>
+    </main>
+    <button id="backToTop" type="button" class="back-to-top" aria-label="Vissza a tetejére" hidden>↑</button>
 </body>
 </html>
