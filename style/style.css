@@ -1,0 +1,562 @@
+:root {
+    color-scheme: dark;
+    --bg: #0c0812;
+    --surface: #1a1328;
+    --card: #241a35;
+    --line: #403056;
+    --card-line: #52386f;
+    --text: #faf8ff;
+    --muted: #c1b6d6;
+    --accent: #6E00FF;
+    --accent-hover: #8B2BFF;
+    --highlight: #b580ff;
+    --gutter: clamp(16px, 4vw, 64px);
+    --width: min(1440px, 100% - 2 * var(--gutter));
+}
+
+/* A görgetősáv rejtve marad, a filmek továbbra is görgethetők. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+body, h1, h2, h3, p { margin: 0; }
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
+
+/* Fejléc */
+header { background: #130d20; border-bottom: 1px solid var(--line); }
+
+.header-inner, .player-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 76px;
+}
+
+.header-inner, .movie-grid, .watch-container {
+    width: var(--width);
+    margin-inline: auto;
+}
+
+.player-header {
+    justify-content: space-between;
+    padding-inline: max(var(--gutter), (100% - 1440px) / 2);
+}
+
+header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.2rem;
+    letter-spacing: -.025em;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.header-inner > h1::before, .player-header > h1::before {
+    content: "";
+    flex: none;
+    width: 21px;
+    height: 23px;
+    border-radius: 4px;
+    background: var(--accent-hover);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Megtekintési statisztika */
+.collection-summary, .stats-heading {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.stats-button, .stats-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    color: white;
+    transition: background-color .18s;
+}
+
+.stats-button {
+    background: var(--accent);
+    box-shadow: inset 0 1px 0 #ffffff35, 0 4px 18px #6e00ff38;
+}
+
+html:has(.stats-dialog[open]) { overflow: hidden; }
+
+.stats-dialog {
+    box-sizing: border-box;
+    width: min(420px, 100% - 32px);
+    max-height: 90dvh;
+    padding: 0;
+    border: 1px solid var(--card-line);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 80px #000b;
+    font-variant-numeric: tabular-nums;
+    overscroll-behavior: contain;
+}
+
+.stats-dialog::backdrop {
+    background: #07040dd9;
+    backdrop-filter: blur(5px);
+}
+
+.stats-content { padding: clamp(16px, 5vw, 26px); }
+.stats-heading { justify-content: space-between; }
+.stats-heading h2 { font-size: 1.4rem; letter-spacing: -.025em; }
+.stats-heading span { color: var(--highlight); }
+.stats-close { font-size: 1.6rem; line-height: 1; background: var(--card); }
+.stats-list { margin: 14px 0; }
+
+.stats-list > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 9px;
+}
+
+.stats-list > div:nth-child(odd) {
+    border-top: 1px solid var(--line);
+    margin-top: 6px;
+    padding-top: 15px;
+}
+
+.stats-list dd { margin: 0; font-weight: 700; font-size: 1.125rem; }
+.stats-content p { font-size: .875rem; color: var(--muted); }
+
+.search-bar-wrapper {
+    order: 1;
+    position: relative;
+    width: min(32vw, 360px);
+    margin-left: auto;
+}
+
+.movie-search {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px 8px 42px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.movie-search::placeholder { color: var(--muted); }
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-60%);
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    font-size: 0;
+    pointer-events: none;
+}
+
+.search-icon::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 85%;
+    width: 7px;
+    height: 2px;
+    background: var(--muted);
+    transform: rotate(45deg);
+}
+
+/* Gombok */
+.header-button, .about-nav a, .button-group > *, .back-to-top {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    transition: background-color .18s, border-color .18s;
+}
+
+.header-button { order: 2; flex: none; }
+
+.header-button, .about-nav a, .button-group .watch-btn, .back-to-top {
+    background: var(--accent);
+    border-color: transparent;
+    color: white;
+}
+
+/* A Rólam oldal pontosan a látható területet tölti ki. */
+html:has(body > .about) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body:has(> .about) {
+    height: 100vh;
+    height: 100dvh;
+    overflow: clip;
+}
+
+.about {
+    width: min(1120px, var(--width));
+    flex: 1;
+    min-height: 0;
+    margin: 0 auto;
+    padding-block: 12px;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 7%;
+}
+
+.about h2 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    letter-spacing: -.055em;
+    line-height: 1.05;
+    margin-bottom: 24px;
+}
+
+.about p {
+    color: #cccbd7;
+    line-height: 1.75;
+    font-size: 1.0625rem;
+    margin-top: 16px;
+}
+
+.about-nav { margin-top: 30px; }
+.about-nav a { padding: 15px 24px; font-size: 1rem; }
+
+/* A poszterek a szöveg és a lábléc után fennmaradó helyhez igazodnak. */
+.posters {
+    display: grid;
+    align-self: stretch;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    container-type: size;
+    background: radial-gradient(ellipse closest-side, #490a92, transparent);
+}
+
+.posters img {
+    grid-area: 1 / 1;
+    width: 48%;
+    max-width: 60cqh;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 5%;
+    box-shadow: 0 14px 36px #0009;
+}
+
+.posters img:first-child { transform: translate(-47%, 5%) rotate(-12deg) scale(.86); }
+.posters img:last-child { transform: translate(47%, 5%) rotate(12deg) scale(.86); }
+.posters img:nth-child(2) { z-index: 1; }
+
+/* Filmarchívum */
+.movie-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: 36px 88px;
+}
+
+.row-title {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+.movie-row + .row-title {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 36px;
+}
+
+.movie-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: clamp(16px, 1.6vw, 24px);
+}
+
+.movie-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 16px;
+    box-shadow: 0 6px 16px #0004;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: var(--surface);
+    border-radius: 15px 15px 0 0;
+}
+
+.movie-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 5px;
+}
+
+.movie-info h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.movie-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 6px;
+    flex-wrap: wrap;
+}
+
+.movie-info p { color: var(--muted); font-size: .9375rem; }
+.rating { color: var(--highlight); letter-spacing: .06em; white-space: nowrap; }
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 9px;
+}
+
+.search-btn {
+    background: #3a255b;
+    border-color: #68479a;
+}
+
+.button-group > * {
+    flex: 1 1 90px;
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+}
+
+.no-results-msg { padding-block: 12vh; color: var(--muted); text-align: center; }
+
+.back-to-top {
+    position: fixed;
+    right: var(--gutter);
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 20px #0008;
+    visibility: hidden;
+}
+
+.back-to-top.visible { visibility: visible; }
+
+/* Lejátszók */
+.watch-container { max-width: 1240px; padding-block: 28px; }
+.movie-title-display { margin-bottom: 20px; overflow-wrap: anywhere; }
+.movie-title-display h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.movie-title-display p { color: var(--muted); }
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: black;
+}
+
+#videoPlayer:not(.vjs-fullscreen), .video-container iframe {
+    display: block;
+    width: 100%;
+    height: 100% !important;
+    padding-top: 0;
+    border: 0;
+}
+
+.video-container .vjs-play-progress,
+.video-container .vjs-volume-level { background-color: var(--accent); }
+
+.video-container .vjs-current-time,
+.video-container .vjs-time-divider,
+.video-container .vjs-duration { display: block; }
+
+.watch-online { height: 100vh; height: 100dvh; }
+.watch-online header, .watch-online footer { flex: none; }
+.watch-online .watch-container, .watch-online .player-wrapper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.watch-online .video-container { min-height: 0; }
+
+footer {
+    margin-top: auto;
+    padding: 18px var(--gutter);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .875rem;
+    text-align: center;
+}
+
+@media (hover: hover) {
+    .movie-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent-hover);
+        box-shadow: 0 8px 26px #6e00ff33;
+    }
+
+    .stats-button:hover, .stats-close:hover, .header-button:hover,
+    .about-nav a:hover, .watch-btn:hover, .back-to-top:hover,
+    .search-btn:hover {
+        background: var(--accent-hover);
+        border-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .movie-card:hover { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   KARÁCSONYI TÉMA – az ünnepek után ezt a blokkot (a fájl végéig) töröld ki,
+   és visszakapod az eredeti kinézetet.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+    --bg: #07141c;
+    --surface: #0f2430;
+    --card: #132c38;
+    --line: #274653;
+    --card-line: #35596a;
+    --text: #f7fbfa;
+    --muted: #b4cbce;
+    --accent: #bd2229;
+    --accent-hover: #d6333a;
+    --highlight: #f4c75f;
+}
+
+header { position: relative; z-index: 1; background: #0a1c24; }
+.about p { color: #d3e0e1; }
+.posters { background: radial-gradient(ellipse closest-side, #176247, transparent); }
+.stats-button { box-shadow: inset 0 1px 0 #ffffff35, 0 4px 18px #d6333a45; }
+.stats-dialog::backdrop { background: #030b10d9; }
+.search-btn { background: #1d5a41; border-color: #33805f; }
+
+@media (hover: hover) {
+    .movie-card:hover { box-shadow: 0 8px 26px #f4c75f30; }
+}
+
+/* Hósapka a filmkártyák tetején */
+.movie-card { position: relative; }
+
+.movie-card::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: -3px;
+    right: -3px;
+    height: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='24' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23f4f9ff' d='M1 14C2 6 10 4 22 5C34 1 52 0 68 4C86 1 104 6 122 3C142 0 160 2 174 5C188 3 198 7 199 14C197 19 191 18 188 13C178 9 168 10 160 13C156 14 156 22 150 22C144 22 146 13 138 11C116 8 100 14 80 11C70 10 68 12 66 15C64 19 58 19 56 14C50 9 36 9 26 12C20 13 20 20 14 20C8 20 12 13 1 14Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 2px 2px #0006);
+    pointer-events: none;
+}
+
+.movie-card:nth-child(even)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='24' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23f4f9ff' d='M1 15C0 7 12 3 30 6C46 2 66 1 84 5C100 2 126 0 142 4C160 2 196 3 199 15C195 18 190 14 182 12C170 11 168 13 165 16C162 20 156 19 154 14C140 9 118 10 104 13C98 14 99 23 92 23C85 23 88 13 78 11C62 9 48 13 40 12C34 12 32 17 27 17C22 17 22 12 14 12C8 12 6 18 1 15Z'/%3E%3C/svg%3E"); }
+.movie-card:nth-child(3n)::before { transform: scaleX(-1); }
+
+/* Karácsonyi égősor a fejléc alatt */
+header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28' viewBox='0 0 160 28'%3E%3Cpath d='M0 1Q20 11 40 1T80 1T120 1T160 1' fill='none' stroke='%233f6150' stroke-width='1.5'/%3E%3Crect x='17' y='6' width='6' height='5' rx='1' fill='%235b7480'/%3E%3Cellipse cx='20' cy='16' rx='4.5' ry='6' fill='%23ff4d4f'/%3E%3Cellipse cx='20' cy='16' rx='9' ry='10' fill='%23ff4d4f' fill-opacity='.18'/%3E%3Crect x='57' y='6' width='6' height='5' rx='1' fill='%235b7480'/%3E%3Cellipse cx='60' cy='16' rx='4.5' ry='6' fill='%23ffd166'/%3E%3Cellipse cx='60' cy='16' rx='9' ry='10' fill='%23ffd166' fill-opacity='.18'/%3E%3Crect x='97' y='6' width='6' height='5' rx='1' fill='%235b7480'/%3E%3Cellipse cx='100' cy='16' rx='4.5' ry='6' fill='%234fd18b'/%3E%3Cellipse cx='100' cy='16' rx='9' ry='10' fill='%234fd18b' fill-opacity='.18'/%3E%3Crect x='137' y='6' width='6' height='5' rx='1' fill='%235b7480'/%3E%3Cellipse cx='140' cy='16' rx='4.5' ry='6' fill='%2363b3ff'/%3E%3Cellipse cx='140' cy='16' rx='9' ry='10' fill='%2363b3ff' fill-opacity='.18'/%3E%3C/svg%3E") repeat-x left top;
+    pointer-events: none;
+    animation: karacsonyi-fenyek 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes karacsonyi-fenyek {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.2); }
+}
+
+/* Hóesés – a lejátszó oldalakon nincs, hogy ne zavarja a filmet */
+body:not(:has(.watch-container))::before,
+body:not(:has(.watch-container))::after {
+    content: "";
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* távoli, apró pelyhek */
+body:not(:has(.watch-container))::before {
+    top: -720px;
+    left: -240px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='720' viewBox='0 0 240 720'%3E%3Ccircle cx='172' cy='545' r='1.2' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='40' cy='394' r='1.4' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='99' cy='498' r='0.8' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='211' cy='475' r='1.0' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='157' cy='237' r='1.4' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='173' cy='643' r='1.3' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='116' cy='380' r='0.9' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='235' cy='219' r='0.9' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='213' cy='208' r='0.9' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='179' cy='349' r='0.9' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='208' cy='93' r='1.4' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='19' cy='681' r='0.8' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='27' cy='437' r='1.3' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='32' cy='680' r='1.7' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='38' cy='556' r='1.2' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='163' cy='575' r='1.1' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='182' cy='56' r='0.9' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='133' cy='89' r='1.3' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='111' cy='688' r='1.2' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='126' cy='627' r='1.3' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='11' cy='660' r='1.1' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='53' cy='683' r='1.5' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='96' cy='710' r='1.0' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='83' cy='120' r='1.1' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='89' cy='376' r='1.0' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='150' cy='516' r='1.1' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='101' cy='444' r='1.0' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='10' cy='231' r='0.8' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='15' cy='401' r='1.4' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='159' cy='109' r='1.0' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='60' cy='186' r='1.5' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='74' cy='41' r='0.9' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='131' cy='356' r='1.2' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='189' cy='57' r='1.3' fill='white' fill-opacity='0.55'/%3E%3C/svg%3E");
+    animation: hoeses-tavol 30s linear infinite;
+}
+
+/* közeli, nagyobb pelyhek */
+body:not(:has(.watch-container))::after {
+    top: -600px;
+    left: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='600' viewBox='0 0 520 600'%3E%3Ccircle cx='381' cy='217' r='2.5' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='470' cy='491' r='2.3' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='496' cy='249' r='2.8' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='175' cy='479' r='3.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='376' cy='190' r='3.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='229' cy='10' r='2.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='353' cy='187' r='3.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='12' cy='517' r='2.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='122' cy='373' r='1.9' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='162' cy='28' r='3.2' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='290' cy='124' r='3.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='492' cy='505' r='2.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='272' cy='459' r='2.7' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='170' cy='463' r='3.1' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='51' cy='288' r='2.2' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='459' cy='223' r='2.3' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='265' cy='33' r='2.8' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='31' cy='138' r='2.8' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='276' cy='434' r='2.6' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='209' cy='449' r='2.0' fill='white' fill-opacity='0.75'/%3E%3C/svg%3E");
+    animation: hoeses-kozel 15s linear infinite;
+}
+
+@keyframes hoeses-tavol { to { transform: translate3d(240px, 720px, 0); } }
+@keyframes hoeses-kozel { to { transform: translate3d(0, 600px, 0); } }
+
+/* Aki kikapcsolta az animációkat, annak nem esik a hó és nem villognak az égők. */
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after { display: none; }
+    header::after { animation: none; }
+}
